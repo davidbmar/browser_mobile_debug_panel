@@ -1,0 +1,10 @@
+src/
+infra/
+demo/
+examples/
+docs/
+*.ts
+!*.d.ts
+tsconfig.json
+.github/
+.gitignore

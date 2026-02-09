@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.tgz
+.env
+infra/config.sh
+demo/dist/

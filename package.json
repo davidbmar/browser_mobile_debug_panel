@@ -1,0 +1,51 @@
+{
+  "name": "browser-mobile-debug-panel",
+  "version": "1.0.0",
+  "description": "One-tap debug report button for mobile web apps. Captures console logs, browser info, and app state, uploads to S3 via presigned URL.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsup": "^8.4.0",
+    "typescript": "~5.9.3"
+  },
+  "keywords": [
+    "debug",
+    "mobile",
+    "debug-report",
+    "console-capture",
+    "browser-diagnostics",
+    "react",
+    "s3",
+    "presigned-url"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidbmar/browser_mobile_debug_panel.git"
+  }
+}
