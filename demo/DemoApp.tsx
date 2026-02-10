@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { DebugReportButton } from "browser-mobile-debug-panel";
 import { GuideModal } from "./GuideModal";
+import { getChangelogHTML } from "./changelog-content";
 
 declare const __DEMO_PROXY_URL__: string;
 
@@ -19,6 +20,14 @@ export function DemoApp() {
     }, 3000);
     return () => clearInterval(id);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const openChangelog = useCallback(() => {
+    const win = window.open("", "_blank", "width=1000,height=800,scrollbars=yes");
+    if (!win) return;
+    win.document.open();
+    win.document.write(getChangelogHTML());
+    win.document.close();
+  }, []);
 
   const triggerError = useCallback(() => {
     const msg = `Simulated error at ${new Date().toLocaleTimeString()}`;
@@ -74,6 +83,9 @@ export function DemoApp() {
           </HeaderButton>
           <HeaderButton onClick={() => setShowGuide("dev")}>
             Developer Guide
+          </HeaderButton>
+          <HeaderButton onClick={openChangelog}>
+            Changelog
           </HeaderButton>
         </div>
       </header>

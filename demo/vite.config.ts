@@ -8,4 +8,9 @@ export default defineConfig({
       process.env.DEMO_PROXY_URL || ""
     ),
   },
+  server: {
+    fs: {
+      allow: ['..'],
+    },
+  },
 });
