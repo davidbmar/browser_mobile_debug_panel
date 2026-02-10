@@ -10,6 +10,7 @@
     "@aws-sdk/s3-request-presigner": "^3.700.0"
   },
   "devDependencies": {
+    "@types/node": "^25.2.2",
     "typescript": "~5.9.3"
   }
 }

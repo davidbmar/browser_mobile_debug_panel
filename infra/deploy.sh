@@ -56,10 +56,14 @@ done
 build_lambda() {
   log "Installing dependencies..."
   cd "$SCRIPT_DIR/presign-lambda"
-  npm install --production
+  npm install
 
   log "Compiling TypeScript..."
   npx tsc
+
+  log "Re-installing production-only deps for packaging..."
+  rm -rf node_modules
+  npm install --omit=dev
 
   log "Packaging Lambda..."
   cd dist
