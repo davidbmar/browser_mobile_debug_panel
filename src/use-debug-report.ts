@@ -22,8 +22,15 @@ export function useDebugReport(config: DebugReportConfig) {
   const captureRef = useRef<ConsoleCapture | null>(null);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Initialize console capture on mount
+  // Use externally-provided ConsoleCapture, or create one internally
   useEffect(() => {
+    if (config.consoleCapture) {
+      captureRef.current = config.consoleCapture;
+      return () => {
+        captureRef.current = null;
+      };
+    }
+
     const capture = new ConsoleCapture(config.maxConsoleEntries ?? 200);
     capture.start();
     captureRef.current = capture;
@@ -31,7 +38,7 @@ export function useDebugReport(config: DebugReportConfig) {
       capture.stop();
       captureRef.current = null;
     };
-  }, [config.maxConsoleEntries]);
+  }, [config.consoleCapture, config.maxConsoleEntries]);
 
   // Clean up reset timer on unmount
   useEffect(() => {

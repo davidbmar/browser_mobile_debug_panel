@@ -1,3 +1,5 @@
+import type { ConsoleCapture } from "./console-capture";
+
 /** Configuration for the debug report system. Each project supplies this. */
 export interface DebugReportConfig {
   /** Lambda endpoint URL for getting presigned S3 upload URLs */
@@ -8,6 +10,10 @@ export interface DebugReportConfig {
   projectName?: string;
   /** Maximum number of console entries to capture. Default: 200 */
   maxConsoleEntries?: number;
+  /** Externally-managed ConsoleCapture instance (e.g. started at boot).
+   *  When provided, the hook will read from it instead of creating its own.
+   *  The caller is responsible for starting/stopping this instance. */
+  consoleCapture?: ConsoleCapture;
 }
 
 /** A captured console log entry */
